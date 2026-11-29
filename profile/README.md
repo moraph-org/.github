@@ -16,7 +16,7 @@ Moraph for Good gives Moraph's software, security expertise and people's time, d
 
 ## How we work
 
-- **Issue forms.** Every repository in this organization uses the shared issue forms in this repository: Bug, Feature, Task, Epic and Initiative. Blank issues are allowed for anything that does not fit.
+- **Issue templates.** Every repository in this organization uses the shared issue templates in this repository: Bug, Decision needed, Epic, Feature request, Initiative and Work item. Work item and Decision needed file issues of type Task. Blank issues are allowed for anything that does not fit.
 - **Hierarchy.** Work is organized with organization issue types and sub-issues: Initiative (a portfolio-level outcome spanning a quarter or more) > Epic (a shippable body of work) > Feature, Task or Bug.
 - **Project boards.** Each product has a project board ("Moraph · <Product>") with Status (Backlog, Ready, In progress, In review, Done), Priority (P0-P3), Size (XS-XL) and two-week iterations.
 - **Pull requests.** Use the pull request template and link the issue with `Closes #<n>` so it closes on merge.
