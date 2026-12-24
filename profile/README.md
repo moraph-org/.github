@@ -29,6 +29,6 @@ This repository, `moraph-org/.github`, holds the organization's public profile, 
 - General enquiries: hello@moraph.org
 - Organizations that want to host a program: https://moraph.org/apply
 - Partnerships: https://moraph.org/partners
-- Security issues: please do not open a public issue; use the repository's Security tab ("Report a vulnerability") or email hello@moraph.org. See our [security policy](https://github.com/moraph-org/.github/blob/main/SECURITY.md).
+- Security issues: please do not open a public issue; email hello@moraph.org or follow [trust.moraph.com/vulnerability-reporting](https://trust.moraph.com/vulnerability-reporting). See our [security policy](https://github.com/moraph-org/.github/blob/main/SECURITY.md).
 
 Proprietary — © Moraph LLC. All rights reserved.
