@@ -1,0 +1,69 @@
+# Checks this repository only: unlike the templates beside it, a workflow is not a default for other repositories.
+name: Check
+
+on:
+  pull_request:
+  schedule:
+    - cron: "23 5 * * 1" # Mondays: links also break without a change here
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read # to list this repository's labels
+
+jobs:
+  links:
+    name: Links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # lychee skips links in HTML comments, where the templates keep their guidance. So every Markdown file is
+      # checked twice: as Markdown, and as a plain-text copy in which comments count too.
+      - name: List the files to check
+        run: |
+          git ls-files '*.md' '*.yml' '*.yaml' > "$RUNNER_TEMP/files.txt"
+          git ls-files '*.md' | while IFS= read -r file; do
+            copy="$RUNNER_TEMP/plain/$file.txt"
+            mkdir -p "$(dirname "$copy")"
+            cp "$file" "$copy"
+            echo "$copy" >> "$RUNNER_TEMP/files.txt"
+          done
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          # 429 (too many requests) means the site is there but busy, not that the link is broken.
+          args: --verbose --no-progress --accept '100..=103,200..=299,429' --files-from "$RUNNER_TEMP/files.txt"
+
+  issue-forms:
+    name: Issue forms
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the forms and the issue chooser against GitHub's schemas
+        run: |
+          pipx install check-jsonschema==0.40.0
+          git ls-files '.github/ISSUE_TEMPLATE/*.yml' '.github/ISSUE_TEMPLATE/*.yaml' | grep -v '/config\.ya\?ml$' |
+            xargs check-jsonschema --verbose --builtin-schema vendor.github-issue-forms
+          check-jsonschema --verbose --builtin-schema vendor.github-issue-config .github/ISSUE_TEMPLATE/config.yml
+      # GitHub drops a label that does not exist without saying so.
+      - name: Check that every label a template sets exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/labels?per_page=100" --jq '.[].name' > "$RUNNER_TEMP/labels.txt"
+          failed=0
+          for file in .github/ISSUE_TEMPLATE/*; do
+            labels=$(yq --front-matter=extract '[.labels // []] | flatten | .[] | split(",") | .[] | trim' "$file")
+            while IFS= read -r label; do
+              if [ -n "$label" ] && ! grep -Fxiq -- "$label" "$RUNNER_TEMP/labels.txt"; then
+                echo "::error file=$file::The label \"$label\" does not exist in $GITHUB_REPOSITORY"
+                failed=1
+              fi
+            done <<< "$labels"
+          done
+          exit "$failed"

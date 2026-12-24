@@ -7,7 +7,7 @@ Read these before you change anything in this repository. Claude Code and Codex 
 The public profile and GitHub defaults of the moraph-org organization. GitHub shows `profile/README.md` on
 https://github.com/moraph-org to everyone, and uses the files under `.github/` and `SECURITY.md` in every
 moraph-org repository that has none of its own. Members also see a members-only profile from
-[moraph-org/.github-private](https://github.com/moraph-org/.github-private).
+`moraph-org/.github-private`.
 
 ## Rules
 
@@ -17,12 +17,18 @@ moraph-org repository that has none of its own. Members also see a members-only 
   repository. Never change its visibility.
 - **A default reaches every repository.** An issue template, the pull request template or `SECURITY.md` changed here
   applies at once to every moraph-org repository without its own. Keep them general.
-- **Nothing to build or test.** The repository holds Markdown and issue-form YAML only. There are no packages,
-  scripts or checks.
+- **Nothing to build; one check.** The repository holds Markdown and YAML only, with no packages or scripts.
+  `.github/workflows/check.yml` runs on every pull request and every Monday. It fails on a broken link (links in hidden
+  comments count too), an issue form GitHub would reject, or a template label this repository does not have. It applies
+  to this repository only, not to the organization.
+- **Link only to public pages.** A link to a private repository is a 404 for the public and fails the check. Write its
+  name as code instead.
 - **Write in plain English.** Follow the `github-markdown-style` skill. When you add, move or remove a file, update
   the repository structure block in `README.md`.
 
 ## Checking a change
+
+Before it merges, the **Links** and **Issue forms** checks on the pull request must pass.
 
 A change takes effect as soon as it reaches `main`. After it merges, open https://github.com/moraph-org signed out
 and check that the profile shows the change, shows nothing members-only and that its links work. For a template,
