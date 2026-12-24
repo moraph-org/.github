@@ -21,7 +21,7 @@ The special `.github` repository of the [moraph-org](https://github.com/moraph-o
 
 ## Tech stack
 
-Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runtime.
+Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runtime. One GitHub Actions workflow checks the links and the issue forms on every pull request and every Monday.
 
 ## Repository structure
 
@@ -34,6 +34,7 @@ profile/README.md                           the organization profile shown on gi
 .github/ISSUE_TEMPLATE/feature.yml          Feature request form (type Feature)
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
+.github/workflows/check.yml                 link and issue-form check (this repository only, not a default)
 .github/pull_request_template.md            default pull request template
 AGENTS.md                                   rules for agents that change this repository
 README.md                                   this file
