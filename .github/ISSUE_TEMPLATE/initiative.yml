@@ -8,6 +8,13 @@ body:
       value: |
         An Initiative is a portfolio-level outcome. Add the Epics that deliver it as **sub-issues**.
   - type: textarea
+    id: summary
+    attributes:
+      label: In plain English
+      description: "Two to four sentences for a business reader: what this Initiative is, who it helps and what will be different when it succeeds. No technical terms or code names."
+    validations:
+      required: true
+  - type: textarea
     id: outcome
     attributes:
       label: Outcome
@@ -33,12 +40,13 @@ body:
     id: quarter
     attributes:
       label: Target quarter
+      # Refresh this list each quarter: remove the quarter that is ending and add the next one, so five remain.
       options:
-        - 2026 Q4
         - 2027 Q1
         - 2027 Q2
         - 2027 Q3
         - 2027 Q4
+        - 2028 Q1
         - Later
     validations:
       required: true

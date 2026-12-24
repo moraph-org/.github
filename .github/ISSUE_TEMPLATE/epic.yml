@@ -8,6 +8,13 @@ body:
       value: |
         An Epic is a shippable body of work. After creating it, add its Features, Tasks and Bugs as **sub-issues**, and add it as a sub-issue of its parent **Initiative**.
   - type: textarea
+    id: summary
+    attributes:
+      label: In plain English
+      description: "Two to four sentences for a business reader: what this Epic is, who it helps and what will be different when it ships. No technical terms or code names."
+    validations:
+      required: true
+  - type: textarea
     id: outcome
     attributes:
       label: Outcome
