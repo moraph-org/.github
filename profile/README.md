@@ -20,7 +20,7 @@ This repository, `moraph-org/.github`, holds the organization's public profile, 
 
 - **Issue templates.** Every repository in this organization uses the shared issue templates in this repository: Bug, Decision needed, Epic, Feature request, Initiative and Work item. Work item and Decision needed file issues of type Task. Blank issues are allowed for anything that does not fit.
 - **Hierarchy.** Work is organized with organization issue types and sub-issues: Initiative (a portfolio-level outcome spanning a quarter or more) > Epic (a shippable body of work) > Feature, Task or Bug.
-- **Project boards.** Each product has a project board ("Moraph · <Product>") with Status (Backlog, Ready, In progress, In review, Waiting on owner, Done), Priority (P0-P3), Size (XS-XL), two-week iterations, Platform and Area.
+- **Project boards.** Work is planned on private GitHub project boards that only members can open.
 - **Pull requests.** Use the pull request template and link the issue with `Closes #<n>` so it closes on merge.
 - **Labels.** Shared labels such as `needs-triage`, `needs-info`, `blocked`, `security`, `accessibility`, `documentation`, plus `platform:*` and `area:*` labels per repository.
 
