@@ -8,6 +8,13 @@ body:
       value: |
         An Initiative is a portfolio-level outcome. Add the Epics that deliver it as **sub-issues**.
   - type: textarea
+    id: summary
+    attributes:
+      label: In plain English
+      description: "Two to four sentences for a business reader: what this Initiative is, who it helps and what will be different when it succeeds. No technical terms or code names."
+    validations:
+      required: true
+  - type: textarea
     id: outcome
     attributes:
       label: Outcome

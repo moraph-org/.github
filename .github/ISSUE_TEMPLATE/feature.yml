@@ -5,6 +5,13 @@ type: Feature
 labels: [needs-triage]
 body:
   - type: textarea
+    id: summary
+    attributes:
+      label: In plain English
+      description: "Two to four sentences for a business reader: what you are asking for, who it helps and what will be different when it is built. No technical terms or code names."
+    validations:
+      required: true
+  - type: textarea
     id: problem
     attributes:
       label: Problem
