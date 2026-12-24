@@ -6,8 +6,8 @@ type: Bug
 ---
 
 <!-- Title: the symptom in plain words ("Customers are charged twice when…"), under about 80 characters. Do not
-report a security weakness here: use the repository's private vulnerability reporting. Never paste passwords, keys,
-tokens or anyone's personal details. -->
+report a security weakness here: email hello@moraph.org or follow https://trust.moraph.com/vulnerability-reporting.
+Never paste passwords, keys, tokens or anyone's personal details. -->
 
 ## Status at a glance
 
