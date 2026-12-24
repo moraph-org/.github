@@ -62,5 +62,3 @@ One sentence suitable for telling customers or staff, or "No announcement needed
 - Summary of changes by area.
 - Anything needed at release time: settings, data changes, order of steps.
 - Decisions made in the code that are not in the issue.
-
-_Written by an AI agent, supervised by [person]. Say which parts, if any, a person wrote or reviewed._
