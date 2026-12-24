@@ -7,7 +7,7 @@ type: Bug
 
 <!-- Title: the symptom in plain words ("Customers are charged twice when…"), under about 80 characters. Do not
 report a security weakness here: email hello@moraph.org or follow https://trust.moraph.com/vulnerability-reporting.
-Never paste passwords, keys, tokens or anyone's personal details. The standard: https://github.com/moraph-com/mainspring/blob/main/docs/work-tracking-writing-standard.md, sections 4.2 and 4.5. -->
+Never paste passwords, keys, tokens or anyone's personal details. -->
 
 ## Status at a glance
 
