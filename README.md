@@ -73,3 +73,15 @@ The full policy is [SECURITY.md](SECURITY.md).
 ## License / ownership
 
 Proprietary — © Moraph LLC. All rights reserved. Moraph for Good is a program of Moraph LLC.
+
+<!-- factory:current-work -->
+
+## Current work
+
+What Moraph Factory's agents are working on in this repository, refreshed automatically (2026-12-25). Each issue holds the detail.
+
+**In progress**
+
+- [Cloud team · Lander: land the open pull requests of moraph-org/.github](https://github.com/moraph-org/.github/issues/27) (in progress)
+
+<!-- /factory:current-work -->
