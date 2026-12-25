@@ -1,5 +1,5 @@
 <!-- Title: the plain-English outcome ("Charge each order only once, even if Pay is clicked repeatedly"), not a
-code name. Replace every example below. -->
+code name. Replace every example below. The standard: https://github.com/moraph-com/factory/blob/main/docs/work-tracking-writing-standard.md, section 7. -->
 
 ## In plain English
 
@@ -62,3 +62,5 @@ One sentence suitable for telling customers or staff, or "No announcement needed
 - Summary of changes by area.
 - Anything needed at release time: settings, data changes, order of steps.
 - Decisions made in the code that are not in the issue.
+
+_Written by an AI agent, supervised by [person]. Say which parts, if any, a person wrote or reviewed._
