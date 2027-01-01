@@ -63,6 +63,39 @@ jobs:
           git ls-files '.github/ISSUE_TEMPLATE/*.yml' '.github/ISSUE_TEMPLATE/*.yaml' | grep -v '/config\.ya\?ml$' |
             xargs check-jsonschema --verbose --builtin-schema vendor.github-issue-forms
           check-jsonschema --verbose --builtin-schema vendor.github-issue-config .github/ISSUE_TEMPLATE/config.yml
+      # The schemas above cover only the .yml forms. GitHub hides a Markdown template with no name or about from the
+      # chooser, and drops a type that is not one of the organization's issue types, without saying so.
+      - name: Check the Markdown templates' front matter and every template's type
+        env:
+          # Keep in step with the organization's issue types (organization settings, Planning, Issue types).
+          ISSUE_TYPES: Task Bug Feature Epic Initiative
+        run: |
+          failed=0
+          for file in $(git ls-files '.github/ISSUE_TEMPLATE/*' | grep -v '/config\.ya\?ml$'); do
+            case "$file" in
+              *.md)
+                if [ "$(head -n 1 "$file")" != "---" ]; then
+                  echo "::error file=$file::The template has no front matter, so GitHub does not offer it"
+                  failed=1
+                  continue
+                fi
+                for key in name about; do
+                  value=$(yq --front-matter=extract ".$key // \"\" | trim" "$file")
+                  if [ -z "$value" ]; then
+                    echo "::error file=$file::The front matter has no $key, so GitHub does not offer the template"
+                    failed=1
+                  fi
+                done
+                type=$(yq --front-matter=extract '.type // "" | trim' "$file") ;;
+              *)
+                type=$(yq '.type // "" | trim' "$file") ;;
+            esac
+            if [ -n "$type" ] && ! printf '%s\n' $ISSUE_TYPES | grep -Fxq -- "$type"; then
+              echo "::error file=$file::The type \"$type\" is not one of the organization's issue types ($ISSUE_TYPES)"
+              failed=1
+            fi
+          done
+          exit "$failed"
       # GitHub drops a label that does not exist without saying so.
       - name: Check that every label a template sets exists
         env:
