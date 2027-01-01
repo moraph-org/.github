@@ -34,7 +34,7 @@ profile/README.md                           the organization profile shown on gi
 .github/ISSUE_TEMPLATE/feature.yml          Feature request form (type Feature)
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
-.github/workflows/check.yml                 link and issue-form check (this repository only, not a default)
+.github/workflows/check.yml                 link and issue-template check (this repository only, not a default)
 .github/pull_request_template.md            default pull request template
 AGENTS.md                                   rules for agents that change this repository
 README.md                                   this file
