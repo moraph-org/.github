@@ -11,6 +11,7 @@ Only the latest release is supported: what is currently in production on the web
 Please do not report a vulnerability in a public issue, pull request or discussion. Report it privately:
 
 - Email **hello@moraph.org**, or follow [trust.moraph.com/vulnerability-reporting](https://trust.moraph.com/vulnerability-reporting). Both are the contacts published in [moraph.org/.well-known/security.txt](https://moraph.org/.well-known/security.txt).
+- Or, on GitHub, [report a vulnerability privately](https://github.com/moraph-org/.github/security/advisories/new) from the Security tab of this repository. Only you and Moraph's maintainers see the report.
 
 Include what you found, where (product, URL, app version or repository), how to reproduce it, and the impact you expect. Please do not include more personal data than you need to show the problem.
 

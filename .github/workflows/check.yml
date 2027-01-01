@@ -31,10 +31,23 @@ jobs:
             cp "$file" "$copy"
             echo "$copy" >> "$RUNNER_TEMP/files.txt"
           done
-      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+      # Other sites: 429 (too many requests) means the site is there but busy, not that the link is broken, and we have
+      # no way past it. So it passes.
+      - name: Check links outside GitHub
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          # 429 (too many requests) means the site is there but busy, not that the link is broken.
-          args: --verbose --no-progress --accept '100..=103,200..=299,429' --files-from "$RUNNER_TEMP/files.txt"
+          args: >-
+            --verbose --no-progress --accept '100..=103,200..=299,429'
+            --exclude '^https?://github\.com/' --files-from "$RUNNER_TEMP/files.txt"
+      # GitHub links: checked with the job's token, which lifts lychee's GitHub rate limit, and retried when GitHub is
+      # busy. A 429 fails here: passing it would let a broken GitHub link through unchecked.
+      - name: Check GitHub links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          token: ${{ github.token }} # the action passes it to lychee as GITHUB_TOKEN
+          args: >-
+            --verbose --no-progress --max-retries 5 --retry-wait-time 10
+            --include '^https?://github\.com/' --exclude '.*' --files-from "$RUNNER_TEMP/files.txt"
 
   issue-forms:
     name: Issue forms
@@ -50,6 +63,39 @@ jobs:
           git ls-files '.github/ISSUE_TEMPLATE/*.yml' '.github/ISSUE_TEMPLATE/*.yaml' | grep -v '/config\.ya\?ml$' |
             xargs check-jsonschema --verbose --builtin-schema vendor.github-issue-forms
           check-jsonschema --verbose --builtin-schema vendor.github-issue-config .github/ISSUE_TEMPLATE/config.yml
+      # The schemas above cover only the .yml forms. GitHub hides a Markdown template with no name or about from the
+      # chooser, and drops a type that is not one of the organization's issue types, without saying so.
+      - name: Check the Markdown templates' front matter and every template's type
+        env:
+          # Keep in step with the organization's issue types (organization settings, Planning, Issue types).
+          ISSUE_TYPES: Task Bug Feature Epic Initiative
+        run: |
+          failed=0
+          for file in $(git ls-files '.github/ISSUE_TEMPLATE/*' | grep -v '/config\.ya\?ml$'); do
+            case "$file" in
+              *.md)
+                if [ "$(head -n 1 "$file")" != "---" ]; then
+                  echo "::error file=$file::The template has no front matter, so GitHub does not offer it"
+                  failed=1
+                  continue
+                fi
+                for key in name about; do
+                  value=$(yq --front-matter=extract ".$key // \"\" | trim" "$file")
+                  if [ -z "$value" ]; then
+                    echo "::error file=$file::The front matter has no $key, so GitHub does not offer the template"
+                    failed=1
+                  fi
+                done
+                type=$(yq --front-matter=extract '.type // "" | trim' "$file") ;;
+              *)
+                type=$(yq '.type // "" | trim' "$file") ;;
+            esac
+            if [ -n "$type" ] && ! printf '%s\n' $ISSUE_TYPES | grep -Fxq -- "$type"; then
+              echo "::error file=$file::The type \"$type\" is not one of the organization's issue types ($ISSUE_TYPES)"
+              failed=1
+            fi
+          done
+          exit "$failed"
       # GitHub drops a label that does not exist without saying so.
       - name: Check that every label a template sets exists
         env:
@@ -66,6 +112,21 @@ jobs:
               fi
             done <<< "$labels"
           done
+          exit "$failed"
+      # The Target quarter list is edited by hand each quarter. A quarter left in it after it ends stays selectable in
+      # every moraph-org repository, so the Monday run fails until someone refreshes the list.
+      - name: Check that the Initiative form offers no ended quarter
+        run: |
+          file=.github/ISSUE_TEMPLATE/initiative.yml
+          current=$(( $(date -u +%Y) * 4 + ($(date -u +%-m) - 1) / 3 ))
+          failed=0
+          while read -r line option; do
+            if [[ $option =~ ^([0-9]{4})\ Q([1-4])$ ]] &&
+              (( BASH_REMATCH[1] * 4 + BASH_REMATCH[2] - 1 < current )); then
+              echo "::error file=$file,line=$line::\"$option\" has ended. Remove it from Target quarter and add the next quarter."
+              failed=1
+            fi
+          done < <(yq '.body[] | select(.id == "quarter") | .attributes.options[] | (line | tostring) + " " + .' "$file")
           exit "$failed"
 
   # GitHub emails only the account that last changed the schedule when a scheduled run fails. So a failed Monday or
