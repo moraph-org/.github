@@ -20,8 +20,9 @@ moraph-org repository that has none of its own. Members also see a members-only 
 - **Nothing to build; one check.** The repository holds Markdown and YAML only, with no packages or scripts.
   `.github/workflows/check.yml` runs on every pull request and every Monday. It fails on a broken link (links in hidden
   comments count too), an issue form GitHub would reject, a Markdown template with no name or about, a template type
-  that is not one of the organization's issue types, or a template label this repository does not have. It applies
-  to this repository only, not to the organization.
+  that is not one of the organization's issue types, a template label this repository does not have, or an Initiative
+  quarter that has ended. When a Monday or manual run fails, it opens an issue labelled `broken-links`, or comments on
+  the open one. It applies to this repository only, not to the organization.
 - **Link only to public pages.** A link to a private repository is a 404 for the public and fails the check. Write its
   name as code instead.
 - **Write in plain English.** Follow the `github-markdown-style` skill. When you add, move or remove a file, update
