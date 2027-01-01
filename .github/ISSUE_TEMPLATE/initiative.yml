@@ -40,7 +40,8 @@ body:
     id: quarter
     attributes:
       label: Target quarter
-      # Refresh this list each quarter: remove the quarter that is ending and add the next one, so five remain.
+      # Refresh this list each quarter: remove the quarter that has ended and add the next one, so eight quarters
+      # remain, the current quarter first, then Later. The Monday check fails once a listed quarter has ended.
       options:
         - 2027 Q1
         - 2027 Q2
