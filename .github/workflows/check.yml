@@ -31,10 +31,23 @@ jobs:
             cp "$file" "$copy"
             echo "$copy" >> "$RUNNER_TEMP/files.txt"
           done
-      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+      # Other sites: 429 (too many requests) means the site is there but busy, not that the link is broken, and we have
+      # no way past it. So it passes.
+      - name: Check links outside GitHub
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          # 429 (too many requests) means the site is there but busy, not that the link is broken.
-          args: --verbose --no-progress --accept '100..=103,200..=299,429' --files-from "$RUNNER_TEMP/files.txt"
+          args: >-
+            --verbose --no-progress --accept '100..=103,200..=299,429'
+            --exclude '^https?://github\.com/' --files-from "$RUNNER_TEMP/files.txt"
+      # GitHub links: checked with the job's token, which lifts lychee's GitHub rate limit, and retried when GitHub is
+      # busy. A 429 fails here: passing it would let a broken GitHub link through unchecked.
+      - name: Check GitHub links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          token: ${{ github.token }} # the action passes it to lychee as GITHUB_TOKEN
+          args: >-
+            --verbose --no-progress --max-retries 5 --retry-wait-time 10
+            --include '^https?://github\.com/' --exclude '.*' --files-from "$RUNNER_TEMP/files.txt"
 
   issue-forms:
     name: Issue forms
