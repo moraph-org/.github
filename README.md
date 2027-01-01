@@ -15,7 +15,7 @@ The special `.github` repository of the [moraph-org](https://github.com/moraph-o
 - Default issue templates, each setting an organization issue type (Initiative > Epic > Feature / Task / Bug):
   - **Bug** (type Bug), **Work item** and **Decision needed** (type Task): Markdown templates.
   - **Feature request** (type Feature), **Epic** and **Initiative**: issue forms (YAML).
-- Issue chooser links (`config.yml`): Moraph website (https://www.moraph.com); Moraph for Good (moraph.org) (https://moraph.org). Blank issues are allowed.
+- Issue chooser links (`config.yml`): Report a security weakness privately (https://trust.moraph.com/vulnerability-reporting), listed first; Moraph website (https://www.moraph.com); Moraph for Good (moraph.org) (https://moraph.org). Blank issues are allowed.
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`SECURITY.md`), the default for every repository without its own.
 
@@ -34,7 +34,7 @@ profile/README.md                           the organization profile shown on gi
 .github/ISSUE_TEMPLATE/feature.yml          Feature request form (type Feature)
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
-.github/workflows/check.yml                 link and issue-form check (this repository only, not a default)
+.github/workflows/check.yml                 link and issue-template check (this repository only, not a default)
 .github/dependabot.yml                      weekly updates of the actions check.yml pins (this repository only)
 .github/pull_request_template.md            default pull request template
 AGENTS.md                                   rules for agents that change this repository
@@ -68,6 +68,7 @@ Changes take effect as soon as they reach `main`: the profile on https://github.
 Please do not report a vulnerability in a public issue. Report it privately:
 
 - Email **hello@moraph.org**, or follow [trust.moraph.com/vulnerability-reporting](https://trust.moraph.com/vulnerability-reporting). Both are the contacts published in [moraph.org/.well-known/security.txt](https://moraph.org/.well-known/security.txt).
+- Or, on GitHub, [report a vulnerability privately](https://github.com/moraph-org/.github/security/advisories/new) from the Security tab of this repository. Only you and Moraph's maintainers see the report.
 
 The full policy is [SECURITY.md](SECURITY.md).
 
