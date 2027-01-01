@@ -67,3 +67,18 @@ jobs:
             done <<< "$labels"
           done
           exit "$failed"
+      # The Target quarter list is edited by hand each quarter. A quarter left in it after it ends stays selectable in
+      # every moraph-org repository, so the Monday run fails until someone refreshes the list.
+      - name: Check that the Initiative form offers no ended quarter
+        run: |
+          file=.github/ISSUE_TEMPLATE/initiative.yml
+          current=$(( $(date -u +%Y) * 4 + ($(date -u +%-m) - 1) / 3 ))
+          failed=0
+          while read -r line option; do
+            if [[ $option =~ ^([0-9]{4})\ Q([1-4])$ ]] &&
+              (( BASH_REMATCH[1] * 4 + BASH_REMATCH[2] - 1 < current )); then
+              echo "::error file=$file,line=$line::\"$option\" has ended. Remove it from Target quarter and add the next quarter."
+              failed=1
+            fi
+          done < <(yq '.body[] | select(.id == "quarter") | .attributes.options[] | (line | tostring) + " " + .' "$file")
+          exit "$failed"
