@@ -1,0 +1,10 @@
+# Keeps the actions in this repository's workflows up to date. It applies to this repository only, not to the
+# organization. The workflows pin each action to a commit hash; Dependabot moves the hash and the version comment.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
