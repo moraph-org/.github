@@ -40,9 +40,9 @@ body:
     id: quarter
     attributes:
       label: Target quarter
-      # Refresh this list each quarter: remove the quarter that is ending and add the next one, so five remain.
+      # Refresh this list each quarter: remove the quarter that has ended and add the next one, so seven quarters
+      # remain, the current quarter first, then Later.
       options:
-        - 2026 Q4
         - 2027 Q1
         - 2027 Q2
         - 2027 Q3
