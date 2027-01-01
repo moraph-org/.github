@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Report a security weakness privately
+    url: https://trust.moraph.com/vulnerability-reporting
+    about: Please do not report a vulnerability in a public issue. Report it privately. Email hello@moraph.org, or follow trust.moraph.com/vulnerability-reporting.
   - name: Moraph website
     url: https://www.moraph.com
     about: Product information, support and contact details for Moraph.
