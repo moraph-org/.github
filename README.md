@@ -21,7 +21,7 @@ The special `.github` repository of the [moraph-org](https://github.com/moraph-o
 
 ## Tech stack
 
-Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runtime. One GitHub Actions workflow checks the links and the issue forms on every pull request and every Monday.
+Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runtime. One GitHub Actions workflow checks the links and the issue forms on every pull request and every Monday, and opens an issue labelled `broken-links` when a Monday run fails.
 
 ## Repository structure
 
